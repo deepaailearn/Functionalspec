@@ -1,0 +1,281 @@
+{
+  "generated_at": "2026-08-18T20:54:19.082198+00:00",
+  "ddl_tables": [
+    {
+      "name": "dim_customer",
+      "source_file": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "primary_keys": [
+        "customer_id"
+      ],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "customer_id",
+          "data_type": "INT",
+          "nullable": false,
+          "is_primary_key": true,
+          "is_unique": false,
+          "default": null,
+          "references": null,
+          "length": null,
+          "precision": null,
+          "scale": null
+        },
+        {
+          "name": "customer_code",
+          "data_type": "VARCHAR(20)",
+          "nullable": false,
+          "is_primary_key": false,
+          "is_unique": true,
+          "default": null,
+          "references": null,
+          "length": 20,
+          "precision": 20,
+          "scale": null
+        },
+        {
+          "name": "customer_name",
+          "data_type": "VARCHAR(120)",
+          "nullable": false,
+          "is_primary_key": false,
+          "is_unique": false,
+          "default": null,
+          "references": null,
+          "length": 120,
+          "precision": 120,
+          "scale": null
+        },
+        {
+          "name": "email",
+          "data_type": "VARCHAR(160)",
+          "nullable": true,
+          "is_primary_key": false,
+          "is_unique": false,
+          "default": null,
+          "references": null,
+          "length": 160,
+          "precision": 160,
+          "scale": null
+        },
+        {
+          "name": "country_code",
+          "data_type": "CHAR(2)",
+          "nullable": true,
+          "is_primary_key": false,
+          "is_unique": false,
+          "default": "'US'",
+          "references": null,
+          "length": 2,
+          "precision": 2,
+          "scale": null
+        },
+        {
+          "name": "created_at",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "is_primary_key": false,
+          "is_unique": false,
+          "default": null,
+          "references": null,
+          "length": null,
+          "precision": null,
+          "scale": null
+        }
+      ]
+    },
+    {
+      "name": "fact_customer_purchase",
+      "source_file": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "primary_keys": [
+        "purchase_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "customer_id",
+          "ref_table": "dim_customer",
+          "ref_column": "customer_id"
+        }
+      ],
+      "columns": [
+        {
+          "name": "purchase_id",
+          "data_type": "BIGINT",
+          "nullable": false,
+          "is_primary_key": true,
+          "is_unique": false,
+          "default": null,
+          "references": null,
+          "length": null,
+          "precision": null,
+          "scale": null
+        },
+        {
+          "name": "customer_id",
+          "data_type": "INT",
+          "nullable": false,
+          "is_primary_key": false,
+          "is_unique": false,
+          "default": null,
+          "references": "dim_customer(customer_id)",
+          "length": null,
+          "precision": null,
+          "scale": null
+        },
+        {
+          "name": "purchase_date",
+          "data_type": "DATE",
+          "nullable": false,
+          "is_primary_key": false,
+          "is_unique": false,
+          "default": null,
+          "references": null,
+          "length": null,
+          "precision": null,
+          "scale": null
+        },
+        {
+          "name": "amount",
+          "data_type": "DECIMAL(12,2)",
+          "nullable": false,
+          "is_primary_key": false,
+          "is_unique": false,
+          "default": null,
+          "references": null,
+          "length": null,
+          "precision": 12,
+          "scale": 2
+        },
+        {
+          "name": "currency_code",
+          "data_type": "CHAR(3)",
+          "nullable": true,
+          "is_primary_key": false,
+          "is_unique": false,
+          "default": "'USD'",
+          "references": null,
+          "length": 3,
+          "precision": 3,
+          "scale": null
+        },
+        {
+          "name": "discount_pct",
+          "data_type": "DECIMAL(5,2)",
+          "nullable": true,
+          "is_primary_key": false,
+          "is_unique": false,
+          "default": null,
+          "references": null,
+          "length": null,
+          "precision": 5,
+          "scale": 2
+        }
+      ]
+    }
+  ],
+  "metadata_columns": [
+    {
+      "table_name": "dim_customer",
+      "column_name": "customer_id",
+      "data_type": "INT",
+      "business_name": "Customer Identifier",
+      "description": "",
+      "nullable": false,
+      "is_key": true,
+      "source_table": "crm_customer",
+      "source_column": "id"
+    },
+    {
+      "table_name": "dim_customer",
+      "column_name": "email",
+      "data_type": "VARCHAR",
+      "business_name": "Email Address",
+      "description": "",
+      "nullable": true,
+      "is_key": false,
+      "source_table": "",
+      "source_column": ""
+    },
+    {
+      "table_name": "fact_customer_purchase",
+      "column_name": "amount",
+      "data_type": "DECIMAL",
+      "business_name": "Purchase Amount",
+      "description": "",
+      "nullable": false,
+      "is_key": false,
+      "source_table": "",
+      "source_column": ""
+    }
+  ],
+  "instruction_rules": [
+    {
+      "id": "R_NOT_NULL",
+      "name": "Not Null Constraint",
+      "test_type": "Validation",
+      "description": "Verify that mandatory columns reject null values.",
+      "expected_result": "Insert/update with null is rejected.",
+      "priority": "High",
+      "applies_to": {
+        "nullable": false
+      },
+      "steps": [
+        "Attempt to insert a row with the column set to null.",
+        "Confirm the database rejects the operation."
+      ]
+    },
+    {
+      "id": "R_UNIQUE_KEY",
+      "name": "Unique Key Constraint",
+      "test_type": "Data Integrity",
+      "description": "Verify key columns enforce uniqueness.",
+      "expected_result": "Duplicate key values are rejected.",
+      "priority": "High",
+      "applies_to": {
+        "is_key": true
+      },
+      "steps": []
+    },
+    {
+      "id": "R_FK_INTEGRITY",
+      "name": "Referential Integrity",
+      "test_type": "Data Integrity",
+      "description": "Verify foreign key columns reject orphan values.",
+      "expected_result": "Values without a parent row are rejected.",
+      "priority": "High",
+      "applies_to": {
+        "has_reference": true
+      },
+      "steps": []
+    },
+    {
+      "id": "R_DECIMAL_PRECISION",
+      "name": "Decimal Precision",
+      "test_type": "Validation",
+      "description": "Verify decimal columns respect precision and scale.",
+      "expected_result": "Out-of-range precision/scale is rejected or rounded per spec.",
+      "priority": "Medium",
+      "applies_to": {
+        "data_types": [
+          "decimal",
+          "numeric"
+        ]
+      },
+      "steps": []
+    },
+    {
+      "id": "R_DATE_FORMAT",
+      "name": "Date Format",
+      "test_type": "Validation",
+      "description": "Verify date/timestamp columns accept valid dates and reject invalid ones.",
+      "expected_result": "Only valid dates are accepted.",
+      "priority": "Medium",
+      "applies_to": {
+        "data_types": [
+          "date",
+          "timestamp"
+        ]
+      },
+      "steps": []
+    }
+  ]
+}

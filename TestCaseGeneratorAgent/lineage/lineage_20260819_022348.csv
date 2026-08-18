@@ -1,0 +1,13 @@
+table,column,data_type,nullable,is_key,has_default,has_reference,reference,origin,ddl_source,metadata_source_table,metadata_source_column,business_name,description,matched_rule_ids
+dim_customer,customer_id,INT,False,True,False,False,,ddl,C:\working\apps\GitRepo\Local\FunctionalTestcaseGenerator\TestCaseGeneratorAgent\inputs\ddl\sample_schema.sql,,,,,
+dim_customer,customer_code,VARCHAR(20),False,True,False,False,,ddl,C:\working\apps\GitRepo\Local\FunctionalTestcaseGenerator\TestCaseGeneratorAgent\inputs\ddl\sample_schema.sql,,,,,
+dim_customer,customer_name,VARCHAR(120),False,False,False,False,,ddl,C:\working\apps\GitRepo\Local\FunctionalTestcaseGenerator\TestCaseGeneratorAgent\inputs\ddl\sample_schema.sql,,,,,
+dim_customer,email,VARCHAR(160),True,False,False,False,,ddl,C:\working\apps\GitRepo\Local\FunctionalTestcaseGenerator\TestCaseGeneratorAgent\inputs\ddl\sample_schema.sql,,,,,
+dim_customer,country_code,CHAR(2),True,False,True,False,,ddl,C:\working\apps\GitRepo\Local\FunctionalTestcaseGenerator\TestCaseGeneratorAgent\inputs\ddl\sample_schema.sql,,,,,
+dim_customer,created_at,TIMESTAMP,False,False,False,False,,ddl,C:\working\apps\GitRepo\Local\FunctionalTestcaseGenerator\TestCaseGeneratorAgent\inputs\ddl\sample_schema.sql,,,,,
+fact_customer_purchase,purchase_id,BIGINT,False,True,False,False,,ddl,C:\working\apps\GitRepo\Local\FunctionalTestcaseGenerator\TestCaseGeneratorAgent\inputs\ddl\sample_schema.sql,,,,,
+fact_customer_purchase,customer_id,INT,False,False,False,True,dim_customer(customer_id),ddl,C:\working\apps\GitRepo\Local\FunctionalTestcaseGenerator\TestCaseGeneratorAgent\inputs\ddl\sample_schema.sql,,,,,
+fact_customer_purchase,purchase_date,DATE,False,False,False,False,,ddl,C:\working\apps\GitRepo\Local\FunctionalTestcaseGenerator\TestCaseGeneratorAgent\inputs\ddl\sample_schema.sql,,,,,
+fact_customer_purchase,amount,"DECIMAL(12,2)",False,False,False,False,,ddl,C:\working\apps\GitRepo\Local\FunctionalTestcaseGenerator\TestCaseGeneratorAgent\inputs\ddl\sample_schema.sql,,,,,
+fact_customer_purchase,currency_code,CHAR(3),True,False,True,False,,ddl,C:\working\apps\GitRepo\Local\FunctionalTestcaseGenerator\TestCaseGeneratorAgent\inputs\ddl\sample_schema.sql,,,,,
+fact_customer_purchase,discount_pct,"DECIMAL(5,2)",True,False,False,False,,ddl,C:\working\apps\GitRepo\Local\FunctionalTestcaseGenerator\TestCaseGeneratorAgent\inputs\ddl\sample_schema.sql,,,,,
