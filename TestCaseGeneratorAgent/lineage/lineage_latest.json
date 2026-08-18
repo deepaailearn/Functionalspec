@@ -1,0 +1,245 @@
+{
+  "generated_at": "2026-08-18T20:54:19.082198+00:00",
+  "ddl_sources": [
+    "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql"
+  ],
+  "metadata_sources": [
+    "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\metadata\\sample_metadata.xlsx"
+  ],
+  "instruction_sources": [
+    "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\instructions\\test_rules.yaml"
+  ],
+  "node_count": 12,
+  "nodes": [
+    {
+      "table": "dim_customer",
+      "column": "customer_id",
+      "data_type": "INT",
+      "nullable": false,
+      "is_key": true,
+      "has_default": false,
+      "has_reference": true,
+      "reference": "crm_customer(id)",
+      "ddl_source": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "metadata_source_table": "crm_customer",
+      "metadata_source_column": "id",
+      "business_name": "Customer Identifier",
+      "description": "",
+      "matched_rule_ids": [
+        "R_NOT_NULL",
+        "R_UNIQUE_KEY",
+        "R_FK_INTEGRITY"
+      ],
+      "origin": "both"
+    },
+    {
+      "table": "dim_customer",
+      "column": "customer_code",
+      "data_type": "VARCHAR(20)",
+      "nullable": false,
+      "is_key": true,
+      "has_default": false,
+      "has_reference": false,
+      "reference": "",
+      "ddl_source": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "metadata_source_table": "",
+      "metadata_source_column": "",
+      "business_name": "",
+      "description": "",
+      "matched_rule_ids": [
+        "R_NOT_NULL",
+        "R_UNIQUE_KEY"
+      ],
+      "origin": "ddl"
+    },
+    {
+      "table": "dim_customer",
+      "column": "customer_name",
+      "data_type": "VARCHAR(120)",
+      "nullable": false,
+      "is_key": false,
+      "has_default": false,
+      "has_reference": false,
+      "reference": "",
+      "ddl_source": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "metadata_source_table": "",
+      "metadata_source_column": "",
+      "business_name": "",
+      "description": "",
+      "matched_rule_ids": [
+        "R_NOT_NULL"
+      ],
+      "origin": "ddl"
+    },
+    {
+      "table": "dim_customer",
+      "column": "email",
+      "data_type": "VARCHAR(160)",
+      "nullable": true,
+      "is_key": false,
+      "has_default": false,
+      "has_reference": false,
+      "reference": "",
+      "ddl_source": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "metadata_source_table": "",
+      "metadata_source_column": "",
+      "business_name": "Email Address",
+      "description": "",
+      "matched_rule_ids": [],
+      "origin": "both"
+    },
+    {
+      "table": "dim_customer",
+      "column": "country_code",
+      "data_type": "CHAR(2)",
+      "nullable": true,
+      "is_key": false,
+      "has_default": true,
+      "has_reference": false,
+      "reference": "",
+      "ddl_source": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "metadata_source_table": "",
+      "metadata_source_column": "",
+      "business_name": "",
+      "description": "",
+      "matched_rule_ids": [],
+      "origin": "ddl"
+    },
+    {
+      "table": "dim_customer",
+      "column": "created_at",
+      "data_type": "TIMESTAMP",
+      "nullable": false,
+      "is_key": false,
+      "has_default": false,
+      "has_reference": false,
+      "reference": "",
+      "ddl_source": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "metadata_source_table": "",
+      "metadata_source_column": "",
+      "business_name": "",
+      "description": "",
+      "matched_rule_ids": [
+        "R_NOT_NULL",
+        "R_DATE_FORMAT"
+      ],
+      "origin": "ddl"
+    },
+    {
+      "table": "fact_customer_purchase",
+      "column": "purchase_id",
+      "data_type": "BIGINT",
+      "nullable": false,
+      "is_key": true,
+      "has_default": false,
+      "has_reference": false,
+      "reference": "",
+      "ddl_source": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "metadata_source_table": "",
+      "metadata_source_column": "",
+      "business_name": "",
+      "description": "",
+      "matched_rule_ids": [
+        "R_NOT_NULL",
+        "R_UNIQUE_KEY"
+      ],
+      "origin": "ddl"
+    },
+    {
+      "table": "fact_customer_purchase",
+      "column": "customer_id",
+      "data_type": "INT",
+      "nullable": false,
+      "is_key": false,
+      "has_default": false,
+      "has_reference": true,
+      "reference": "dim_customer(customer_id)",
+      "ddl_source": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "metadata_source_table": "",
+      "metadata_source_column": "",
+      "business_name": "",
+      "description": "",
+      "matched_rule_ids": [
+        "R_NOT_NULL",
+        "R_FK_INTEGRITY"
+      ],
+      "origin": "ddl"
+    },
+    {
+      "table": "fact_customer_purchase",
+      "column": "purchase_date",
+      "data_type": "DATE",
+      "nullable": false,
+      "is_key": false,
+      "has_default": false,
+      "has_reference": false,
+      "reference": "",
+      "ddl_source": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "metadata_source_table": "",
+      "metadata_source_column": "",
+      "business_name": "",
+      "description": "",
+      "matched_rule_ids": [
+        "R_NOT_NULL",
+        "R_DATE_FORMAT"
+      ],
+      "origin": "ddl"
+    },
+    {
+      "table": "fact_customer_purchase",
+      "column": "amount",
+      "data_type": "DECIMAL(12,2)",
+      "nullable": false,
+      "is_key": false,
+      "has_default": false,
+      "has_reference": false,
+      "reference": "",
+      "ddl_source": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "metadata_source_table": "",
+      "metadata_source_column": "",
+      "business_name": "Purchase Amount",
+      "description": "",
+      "matched_rule_ids": [
+        "R_NOT_NULL",
+        "R_DECIMAL_PRECISION"
+      ],
+      "origin": "both"
+    },
+    {
+      "table": "fact_customer_purchase",
+      "column": "currency_code",
+      "data_type": "CHAR(3)",
+      "nullable": true,
+      "is_key": false,
+      "has_default": true,
+      "has_reference": false,
+      "reference": "",
+      "ddl_source": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "metadata_source_table": "",
+      "metadata_source_column": "",
+      "business_name": "",
+      "description": "",
+      "matched_rule_ids": [],
+      "origin": "ddl"
+    },
+    {
+      "table": "fact_customer_purchase",
+      "column": "discount_pct",
+      "data_type": "DECIMAL(5,2)",
+      "nullable": true,
+      "is_key": false,
+      "has_default": false,
+      "has_reference": false,
+      "reference": "",
+      "ddl_source": "C:\\working\\apps\\GitRepo\\Local\\FunctionalTestcaseGenerator\\TestCaseGeneratorAgent\\inputs\\ddl\\sample_schema.sql",
+      "metadata_source_table": "",
+      "metadata_source_column": "",
+      "business_name": "",
+      "description": "",
+      "matched_rule_ids": [
+        "R_DECIMAL_PRECISION"
+      ],
+      "origin": "ddl"
+    }
+  ]
+}

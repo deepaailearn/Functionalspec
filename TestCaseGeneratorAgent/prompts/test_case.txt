@@ -1,0 +1,4 @@
+Test Case: Validate the "$rule_name" ($test_type) behavior for $table.$column.
+Business name: $business_name. Data type: $data_type. Reference: $reference.
+Ensure the column behaves correctly under valid, boundary, and invalid conditions
+and that any lineage-linked source relationship remains consistent.
